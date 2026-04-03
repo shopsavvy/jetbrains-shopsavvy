@@ -1,0 +1,52 @@
+<idea-plugin>
+    <id>com.shopsavvy.jetbrains</id>
+    <name>ShopSavvy</name>
+    <vendor email="support@shopsavvy.com" url="https://shopsavvy.com">Monolith Technologies, Inc.</vendor>
+
+    <description><![CDATA[
+        Product price comparison and tracking inside your JetBrains IDE.
+        Search products, check prices across retailers, and view price history — all without leaving your editor.
+
+        <h3>Features</h3>
+        <ul>
+            <li>Tool window with product search</li>
+            <li>Search products by keyword from anywhere</li>
+            <li>Check prices by barcode, ASIN, URL, or model number</li>
+            <li>View offers sorted by price across retailers</li>
+        </ul>
+
+        <h3>Setup</h3>
+        <p>Get your API key at <a href="https://shopsavvy.com/data">shopsavvy.com/data</a> and configure it in Settings &gt; Tools &gt; ShopSavvy.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="ShopSavvy"
+                    secondary="true"
+                    icon="AllIcons.Actions.Search"
+                    anchor="right"
+                    factoryClass="com.shopsavvy.jetbrains.ShopSavvyToolWindowFactory"/>
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.shopsavvy.jetbrains.ShopSavvySettingsConfigurable"
+                id="com.shopsavvy.jetbrains.settings"
+                displayName="ShopSavvy"/>
+        <applicationService
+                serviceImplementation="com.shopsavvy.jetbrains.ShopSavvySettingsState"/>
+    </extensions>
+
+    <actions>
+        <group id="ShopSavvy.ActionGroup" text="ShopSavvy" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="ShopSavvy.Search"
+                    class="com.shopsavvy.jetbrains.ShopSavvySearchAction"
+                    text="ShopSavvy: Search Products"
+                    description="Search for products on ShopSavvy"/>
+            <action id="ShopSavvy.CheckPrice"
+                    class="com.shopsavvy.jetbrains.ShopSavvyCheckPriceAction"
+                    text="ShopSavvy: Check Price"
+                    description="Check price for a product identifier"/>
+        </group>
+    </actions>
+</idea-plugin>
